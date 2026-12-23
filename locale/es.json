@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Coste de la conversación",
+    "description": "Añade una píldora de coste bajo el campo de mensaje, junto al uso de tokens y el acierto de caché. Estima el coste de la conversación actual a partir de los tokens informados por el proveedor y la tarifa oficial de DeepSeek en CNY, incluidas las sesiones de subagentes. Al hacer clic muestra entrada, entrada en caché, escritura en caché (si la hay), salida, horas punta/valle e importes por modelo. No incluye cargos por uso como búsqueda web o análisis de archivos; los precios se ajustan en la configuración del plugin."
+  }
+}

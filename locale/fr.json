@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Coût de la conversation",
+    "description": "Ajoute une pastille de coût sous le champ de message, à côté de l'utilisation des jetons et du taux de réussite du cache. Elle estime le coût de la conversation actuelle à partir des jetons déclarés par le fournisseur et du tarif officiel DeepSeek en CNY, sessions de sous-agents incluses. Un clic affiche l'entrée, l'entrée en cache, l'écriture de cache (le cas échéant), la sortie, les heures de pointe/creuses et les montants par modèle. Les frais à l'usage (recherche web, analyse de fichiers, etc.) ne sont pas inclus ; le tarif est réglable dans la configuration du plugin."
+  }
+}

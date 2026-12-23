@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Custo da conversa",
+    "description": "Adiciona uma pílula de custo abaixo do campo de mensagem, ao lado do uso de tokens e da taxa de acerto de cache. Estima o custo da conversa atual a partir dos tokens informados pelo provedor e da tabela oficial da DeepSeek em CNY, incluindo sessões de subagentes. Ao clicar, mostra entrada, entrada em cache, escrita em cache (se houver), saída, horário de pico/fora de pico e valores por modelo. Não inclui cobranças por uso, como busca na web ou análise de arquivos; os preços podem ser ajustados na configuração do plugin."
+  }
+}

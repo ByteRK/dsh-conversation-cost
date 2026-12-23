@@ -1,0 +1,4 @@
+- insert:
+    - id: conversation-cost
+      name: 'dsh-conversation-cost'
+      config: {}

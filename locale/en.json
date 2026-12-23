@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Conversation cost",
+    "description": "Adds a cost pill below the message composer, next to token usage and cache hit. It estimates the cost of the current conversation from provider-reported tokens and the official DeepSeek CNY price table, including subagent sessions. Click the pill for uncached input, cached input, cache write (when present), output, peak/off-peak and per-model amounts. Web search, file parsing, and other per-use fees are not included; prices can be tuned in the plugin config."
+  }
+}

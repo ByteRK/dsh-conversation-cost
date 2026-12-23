@@ -1,0 +1,66 @@
+{
+  "name": "dsh-conversation-cost",
+  "version": "1.0.0",
+  "description": "Shows the estimated cost of the current conversation below the message composer, including subagent sessions",
+  "type": "module",
+  "license": "MIT",
+  "author": "ByteRK",
+  "engines": {
+    "node": "^22.19.0 || >=24.0.0"
+  },
+  "scripts": {
+    "check": "node --check index.js && node --check client.js && node --check lib/pricing.mjs",
+    "test": "node --test tests",
+    "prepublishOnly": "npm test"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ByteRK/dsh-conversation-cost.git"
+  },
+  "homepage": "https://github.com/ByteRK/dsh-conversation-cost#readme",
+  "bugs": {
+    "url": "https://github.com/ByteRK/dsh-conversation-cost/issues"
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "cordis",
+    "plugin",
+    "cost",
+    "token",
+    "billing",
+    "ui"
+  ],
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "lib/pricing.mjs",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-api-gateway",
+        "@deepseek-ai/dsh-api-session-controller",
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ]
+    }
+  }
+}

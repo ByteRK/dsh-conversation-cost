@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Gesprächskosten",
+    "description": "Fügt unter dem Nachrichtenfeld neben Token-Nutzung und Cache-Treffer eine Kostenpille hinzu. Sie schätzt die Kosten des aktuellen Gesprächs aus den vom Anbieter gemeldeten Tokens und der offiziellen DeepSeek-Preistabelle in CNY und rechnet Unteragenten-Sitzungen mit ein. Ein Klick zeigt Eingabe, zwischengespeicherte Eingabe, Cache-Schreiben (falls vorhanden), Ausgabe, Spitzen-/Nebenzeit und Beträge je Modell. Nutzungsgebühren für Websuche, Dateianalyse usw. sind nicht enthalten; die Preise lassen sich in der Plugin-Konfiguration anpassen."
+  }
+}
