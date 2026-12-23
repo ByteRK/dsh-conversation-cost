@@ -1,21 +1,28 @@
-# dsh-conversation-cost — 对话费用
+# dsh-conversation-cost · 对话费用
 
 ![MIT](https://img.shields.io/badge/license-MIT-blue.svg)
 
-仓库：[ByteRK/dsh-conversation-cost](https://github.com/ByteRK/dsh-conversation-cost) · 协议：[MIT](LICENSE)
+在 DeepSeek Harness 消息输入框下方的统计行里加一个「费用」胶囊，排在 token 用量和缓存命中之后：**按提供方上报的 token 与 DeepSeek 官方人民币价目表，估算当前对话的费用**，当前会话下的子代理会话一并计入。
 
-在消息输入框下方的统计行中新增一个「费用」胶囊，位置在现有的 token 用量和缓存命中胶囊之后。它根据会话日志里提供方上报的 token 数量与 DeepSeek 官方价目表，估算**当前对话**的费用，并把当前会话下的子代理会话费用一并汇总。
+## 显示
 
-点击胶囊可展开明细：
+胶囊长这样：`费用 ≈¥0.0123`。`≈` 表示这是估算值，实际扣费以 DeepSeek 账单为准。
 
-- 当前会话与子代理会话各自的费用
-- 若是从父会话 fork 出来的会话，还会标出其中继承自父会话的历史费用
-- 未缓存输入、缓存读取、缓存写入、输出的 token 数与金额
+- 胶囊金额按量级决定小数位：不足 1 分显示 6 位，1 元以下 4 位，其余 2 位。
+- 整棵会话树还没有任何 token 用量时不显示；新对话刚打开时通常看不到它。
+- 有未计价的用量，或有子代理会话正在加载、读取失败、属于外部子代理时，胶囊末尾带一个 `*`；悬停或读屏提示会说明部分用量未计入。
+- 界面文案提供中文、英文、日文、德文、法文、西班牙文、俄文、葡萄牙文 8 种语言。
+
+点开胶囊，明细里是：
+
+- 当前会话、子代理会话各自的费用；有 fork 继承历史时，还会列出「其中继承自父会话」的金额
+- 未缓存输入、缓存读取、缓存写入（有上报时）、输出各自的 token 数与金额
 - 其中高峰时段、空闲时段的金额
-- 按模型（提供方 / 模型）拆分的金额
-- 未计价模型及其 token 数
+- 未计价 token 数，以及涉及的模型
+- 按模型（提供方 / 模型）拆分的 token 数与金额
+- 子代理加载中、不可用、外部未计入的数量提示
 
-胶囊金额带 `≈` 表示估算；如果存在未计价 token、尚在加载或读取失败/外部的子代理会话，胶囊末尾会显示 `*`，悬停或读屏文案会注明估算不完整，展开明细可查看具体原因。
+再次点击胶囊、点击别处或按 Esc 关闭；切换会话时自动收起。
 
 ## 计价规则
 
@@ -29,20 +36,22 @@
 | `deepseek-v4-pro` | 高峰 | 0.30 | 9 | 27 |
 
 - 旧模型名 `deepseek-v4-flash`、`deepseek-v4-flash-vision-exp` 按 Flash 价计价。
-- 高峰时段为北京时间周一至周五（不含中国法定节假日）9:00–12:00、14:00–18:00；周末、法定节假日及其余时段为空闲价。内置 2026 年法定节假日清单，后续年份请通过插件配置的 `holidays` 补充。
-- 高峰/空闲按触发计费的 Session 事件时间（`assistant/attempt` / `assistant/message` 的结算时间）判断，属于近似；DeepSeek 本身按请求时刻计费，跨越时段边界的超长请求可能有细微差异。
-- 缓存写入目前 DeepSeek 路由不会上报；若某路由上报了 `cacheWriteTokens`，按**未缓存输入价**计费。
-- 不在本插件统计范围内：联网搜索、网页抓取、文件解析/OCR、语音等按次或按量单独计费的项目。
+- **高峰**：北京时间周一至周五 9:00–12:00、14:00–18:00。午休、夜间、周末和中国法定节假日为空闲时段；调休补班的周末不做特殊处理，照样算空闲。
+- 日历规则从 2026-08-23 起把周末计为空闲，从 2026-09-19 起把中国法定节假日计为空闲；更早的用量只看钟点，周末、节假日的 9:00–12:00、14:00–18:00 仍按高峰价。
+- 内置 2026 年法定节假日清单，其它年份用插件配置里的 `holidays` 补充。
+- 高峰 / 空闲按每笔用量结算时的会话事件时间判断，是近似值：DeepSeek 按请求时刻计费，跨时段边界的超长请求可能有细微差异。
+- DeepSeek 路由目前不上报缓存写入；若有路由上报了 `cacheWriteTokens`，默认按未缓存输入价计费（可在配置里单独覆盖 `cacheWrite`）。
+- 不含联网搜索、网页抓取、文件解析 / OCR、语音等按次或按量单独计费的项目。
 
 ## 子代理与分支
 
-- 子代理会话从每个会话的 `subagentCatalog` 投影递归发现，客户端通过现有的 `session.projections` / `session.observeProjections` 读取并跟随它们的费用。
-- 对 fork 出来的子代理，子会话继承了父会话的历史 token。为避免重复计费，父对话汇总子会话时只计入子会话**自有后缀**（`inheritedEventCount` 之后）的费用；当前打开的子会话页仍显示它自己的完整日志费用。
-- `external` 模式的子代理没有本地 Session，费用无法统计，明细中会给出数量提示。
+- 子代理会话会递归汇总：打开的是父会话还是子代理会话，都统计它下面整棵本地子代理树。
+- fork 出来的子会话自带父会话的历史 token。父对话汇总它时，只计入**分叉点之后新增的用量**，避免历史部分重复计费；当前打开的子会话页仍显示它自己完整日志的费用。
+- `external` 模式的子代理没有本地会话，费用统计不到，明细里会给出未计入的数量提示。
 
 ## 配置
 
-默认价目表已内置，通常不需要配置。如需覆盖单价，在当前 profile 的 `cordis.patch.yml` 的 patch 层中添加：
+内置价目表开箱即用，通常不用改。需要覆盖面单价或新增模型时，在当前 profile 的 `cordis.patch.yml` 的 patch 层里写：
 
 ```yaml
 - id: conversation-cost
@@ -67,70 +76,36 @@
       - '2027-01-01'
 ```
 
-- `prices` 按模型 id 覆盖；只需写想改的档位/字段，未写的字段沿用内置值或由另一档位按 2 倍/一半推算。新模型至少提供 `offPeak` 或 `peak` 的 `input` 与 `output`。
-- `holidays` 追加额外的北京时间节假日（`YYYY-MM-DD`）。
-- 价目表在 Host 插件激活时读取。修改 `cordis.patch.yml` 后需要重载插件（例如在 Plugins 页面关闭再启用）或重启 DSH；重载后刷新页面（或等待下一次投影更新）已打开的页面才会显示新价格。仅修改文件不会热更新价目表。
+- `prices` 按模型 id 覆盖（不区分大小写和提供方）。只写想改的档位 / 字段即可：内置模型未写的字段沿用内置值；新模型只写一个档位时，另一档位按 2 倍 / 一半推算，未写的 `cacheRead` / `cacheWrite` 默认与 `input` 同价。新模型至少要在 `peak` 或 `offPeak` 里同时给出 `input` 与 `output`。
+- 无效的覆盖条目会被忽略，对应模型仍用内置价（如有）；没有报价的模型按「未计价」列出 token。
+- `holidays` 追加额外的北京时间节假日，格式为 `YYYY-MM-DD`。
+- 价目表在 Host 插件激活时读取。改完 `cordis.patch.yml` 要重载插件（例如在 Plugins 页面关闭再启用）或重启 DSH；重载后刷新页面，已打开的页面才会用上新价格。仅修改文件不会热更新。
 
 ## 安装
 
-本目录是一个 DSH bundle（包名 `dsh-conversation-cost`）。先获取仓库：
+设置 → 插件 → 安装，填入包名：
 
-```bash
-git clone git@github.com:ByteRK/dsh-conversation-cost.git
+```text
+dsh-conversation-cost
 ```
 
-然后在 DSH 的 **Plugins → Add plugin** 中选择本目录安装，或使用 `plugin_manager` 的 `install_bundle`（target 为本目录绝对路径）。插件会向当前 profile 的所有会话注册 `conversationCost` 会话投影，并向 Web 页面的 `conversation.composer.dock` 槽位注册一个 id 为 `conversation-cost` 的条目。
+或走命令行：
 
-## 局限
+```bash
+dsh plugin --profile desktop add dsh-conversation-cost
+```
+
+装好后刷新 Web GUI 页面。
+
+## 生效范围
+
+- 只在 Web GUI 的消息输入框下方显示；桌面端自带的 Web 前端与浏览器访问的是同一套页面，两边都适用。
+- 不限于 DeepSeek 模型：命中内置价目表或自定义价目表的模型都会报价，其余模型按「未计价」单独列出 token。
+
+## 兼容性与已知限制
 
 - 是估算值，不是官方账单；实际扣费以 DeepSeek 账单为准。
-- 价目表按模型 id 匹配，不区分提供方；不同提供方对同名模型的不同定价需要用不同模型 id 或修改价目表。
-- 价格表为空/配置无效时，会回退到内置单价并给出 Host 警告。
-- 本插件只读 Session 投影，不发起额外模型请求，也不写入会话日志。
-
-## 开发与发布
-
-本插件的 Host 端和浏览器端都是直接可运行的 JavaScript，没有单独的编译步骤；npm 打包时会生成最终的发布包。GitHub Actions 中：
-
-- 推送 `main` 或创建 PR 时运行 `.github/workflows/checks.yml`（语法检查、测试、`npm pack --dry-run`）。
-- 推送 `v*` 标签时运行 `.github/workflows/release.yml`（校验标签与版本、测试、发布到 npm）。
-
-本地可运行：
-
-```bash
-npm run check        # 语法检查
-npm test             # 单元测试
-npm pack --dry-run   # 预览将发布的文件
-```
-
-### 发布到 npm
-
-1. **首次发布**（包在 npm 上尚不存在时，OIDC 还不能用于第一次发布）：
-
-   ```bash
-   npm login
-   npm test
-   npm publish --access public
-   ```
-
-2. 首次发布后，在 npmjs.com 的 `dsh-conversation-cost` 包页面进入 **Settings → Trusted publishing**，添加 GitHub Actions：
-
-   - Organization or user：`ByteRK`
-   - Repository：`dsh-conversation-cost`
-   - Workflow filename：`release.yml`
-   - Environment：留空
-
-3. 之后的发布只需更新版本并推送标签：
-
-   ```bash
-   npm version patch   # 或 minor / major
-   git push --follow-tags
-   ```
-
-   推送 `v*` 标签会触发 `release.yml`，校验标签与 `package.json` 版本一致后通过 OIDC 调用 `npm publish`，不需要保存长期 npm token。
-
-若不想使用 Trusted Publishing，可以在 npm 生成 Automation/Granular token，保存为 GitHub 仓库 Secret（例如 `NPM_TOKEN`），并在 `release.yml` 的发布步骤中添加 `NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}`。详细说明见 [npm Trusted publishing](https://docs.npmjs.com/trusted-publishers)。
-
-## 协议
-
-本项目采用 [MIT License](LICENSE)。
+- 价目表只按模型 id 匹配，不区分提供方；同名模型在不同提供方价格不同时，只能改价目表或使用不同的模型 id。
+- 高峰 / 空闲用结算时间近似，跨时段边界可能有细微偏差。
+- 只读取会话里已有的用量记录，不额外向模型发请求，也不写入会话日志。
+- 界面挂在 Web GUI 输入框下方的统计行；宿主调整这个位置时，最坏表现是胶囊不再出现，不会影响其他交互。
