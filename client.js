@@ -36,8 +36,8 @@ window.__ModuleLoader__.load({
       'dialog.unpricedTokens': '未计价 token',
       'dialog.unpricedModels': '未计价模型',
       'dialog.unknownModel': '未知模型',
-      'dialog.note1': '高峰：工作日 9:00–12:00、14:00–18:00（北京时间，不含中国法定节假日）；其余时段及周末、法定节假日按空闲价。费用含子代理会话。',
-      'dialog.note2': '不含联网搜索、文件解析等按次费用；缓存写入按未缓存输入价计。可在插件配置中调整价目表。',
+      'dialog.note1': '费用按各提供方公开价目估算：DeepSeek 按北京时间峰谷计价（工作日 9:00–12:00、14:00–18:00 为高峰，其余时段及周末、法定节假日为空闲），其他厂商按各自价目表计费。费用含子代理会话。',
+      'dialog.note2': '长上下文按单次请求的输入 token 数分档；美元价目按固定汇率折算为人民币。不含缓存存储、Batch/限时优惠及联网搜索、文件解析等按次费用。可在插件配置中调整价目表与汇率。',
     }
 
     const en = {
@@ -64,8 +64,8 @@ window.__ModuleLoader__.load({
       'dialog.unpricedTokens': 'Unpriced tokens',
       'dialog.unpricedModels': 'Unpriced models',
       'dialog.unknownModel': 'Unknown model',
-      'dialog.note1': 'Peak: weekdays 9:00–12:00 and 14:00–18:00 Beijing time (excluding Chinese public holidays); all other times, weekends, and public holidays use off-peak prices. Subagent sessions are included.',
-      'dialog.note2': 'Excludes per-use charges such as web search and file parsing; cache writes are charged at the uncached-input price. Adjust prices in the plugin config.',
+      'dialog.note1': 'Estimated from each provider’s published price list: DeepSeek uses Beijing-time peak pricing (weekdays 9:00–12:00 and 14:00–18:00 are peak; other hours, weekends, and public holidays are off-peak). Other vendors are priced by their own schedules. Subagent sessions are included.',
+      'dialog.note2': 'Long context is priced by the input tokens of each request; USD prices are converted to CNY at a fixed rate. Excludes cache storage, Batch/limited-time discounts, web search, file parsing, and other per-use charges. Adjust prices and the exchange rate in the plugin config.',
     }
 
     const ja = {
@@ -92,8 +92,8 @@ window.__ModuleLoader__.load({
       'dialog.unpricedTokens': '未計算トークン',
       'dialog.unpricedModels': '未計算モデル',
       'dialog.unknownModel': '不明なモデル',
-      'dialog.note1': 'ピーク：平日 9:00–12:00、14:00–18:00（北京時間、中国の法定休日を除く）。それ以外の時間帯、週末、法定休日はオフピーク料金です。費用にはサブエージェントセッションを含みます。',
-      'dialog.note2': 'Web 検索やファイル解析などの都度課金は含みません。キャッシュ書き込みはキャッシュ未使用入力の料金で計算します。料金表はプラグイン設定で変更できます。',
+      'dialog.note1': '各プロバイダーの公開料金表で概算します。DeepSeek は北京時間のピーク料金（平日 9:00–12:00、14:00–18:00 がピーク、それ以外の時間帯・週末・法定休日はオフピーク）を適用し、その他のベンダーは各社の料金表に従います。サブエージェントのセッションを含みます。',
+      'dialog.note2': '長いコンテキストはリクエストごとの入力トークン数で段階的に計算します。米ドル建ての料金は固定為替レートで人民元に換算します。キャッシュ保存料、Batch・期間限定割引、Web 検索やファイル解析などの都度課金は含みません。料金表と為替レートはプラグイン設定で変更できます。',
     }
 
     const de = {
@@ -120,8 +120,8 @@ window.__ModuleLoader__.load({
       'dialog.unpricedTokens': 'Nicht bepreiste Tokens',
       'dialog.unpricedModels': 'Nicht bepreiste Modelle',
       'dialog.unknownModel': 'Unbekanntes Modell',
-      'dialog.note1': 'Stoßzeit: Werktage 9:00–12:00 und 14:00–18:00 Uhr (Beijinger Zeit, ohne chinesische Feiertage); alle übrigen Zeiten, Wochenenden und Feiertage gelten als Nebenzeit. Unteragenten-Sitzungen sind enthalten.',
-      'dialog.note2': 'Keine nutzungsabhängigen Gebühren für Websuche, Dateianalyse usw.; Cache-Schreibvorgänge werden zum Preis für nicht zwischengespeicherte Eingaben berechnet. Die Preise lassen sich in der Plugin-Konfiguration anpassen.',
+      'dialog.note1': 'Geschätzt aus den veröffentlichten Preislisten der Anbieter: DeepSeek rechnet nach Pekinger Zeit (werktags 9:00–12:00 und 14:00–18:00 Stoßzeit; übrige Zeiten, Wochenenden und Feiertage Nebenzeit). Andere Anbieter werden nach ihren eigenen Regeln berechnet. Unteragenten-Sitzungen sind enthalten.',
+      'dialog.note2': 'Langer Kontext wird nach den Eingabe-Tokens der jeweiligen Anfrage gestaffelt berechnet; USD-Preise werden zu einem festen Kurs in CNY umgerechnet. Ohne Cache-Speicherkosten, Batch-/befristete Rabatte sowie nutzungsabhängige Gebühren wie Websuche oder Dateianalyse. Preise und Wechselkurs lassen sich in der Plugin-Konfiguration anpassen.',
     }
 
     const fr = {
@@ -148,8 +148,8 @@ window.__ModuleLoader__.load({
       'dialog.unpricedTokens': 'Jetons non tarifés',
       'dialog.unpricedModels': 'Modèles non tarifés',
       'dialog.unknownModel': 'Modèle inconnu',
-      'dialog.note1': 'Heures de pointe : jours ouvrés 9:00–12:00 et 14:00–18:00 (heure de Beijing, hors jours fériés chinois) ; les autres heures, week-ends et jours fériés sont aux heures creuses. Les sessions de sous-agents sont incluses.',
-      'dialog.note2': 'Hors frais à l\'usage (recherche web, analyse de fichiers, etc.) ; les écritures de cache sont facturées au prix de l\'entrée non mise en cache. Le tarif se règle dans la configuration du plugin.',
+      'dialog.note1': 'Estimation d’après les tarifs publics de chaque fournisseur : DeepSeek applique les heures de pointe à l’heure de Beijing (en semaine 9:00–12:00 et 14:00–18:00 ; le reste, les week-ends et jours fériés sont hors pointe). Les autres fournisseurs suivent leurs propres règles. Les sessions de sous-agents sont incluses.',
+      'dialog.note2': 'Les contextes longs sont facturés par paliers selon les jetons d’entrée de chaque requête ; les prix en USD sont convertis en CNY à un taux fixe. Hors stockage du cache, remises Batch/limitées dans le temps et frais à l’usage (recherche web, analyse de fichiers, etc.). Tarifs et taux de change réglables dans la configuration du plugin.',
     }
 
     const es = {
@@ -176,8 +176,8 @@ window.__ModuleLoader__.load({
       'dialog.unpricedTokens': 'Tokens sin precio',
       'dialog.unpricedModels': 'Modelos sin precio',
       'dialog.unknownModel': 'Modelo desconocido',
-      'dialog.note1': 'Horas punta: días laborables de 9:00 a 12:00 y de 14:00 a 18:00 (hora de Beijing, excepto festivos chinos); el resto de horas, fines de semana y festivos se cobran a precio valle. Se incluyen las sesiones de subagentes.',
-      'dialog.note2': 'No incluye cargos por uso como búsqueda web o análisis de archivos; las escrituras de caché se cobran al precio de entrada sin caché. Los precios se ajustan en la configuración del plugin.',
+      'dialog.note1': 'Estimado con las tarifas públicas de cada proveedor: DeepSeek aplica horas punta en hora de Beijing (días laborables 9:00–12:00 y 14:00–18:00; el resto, fines de semana y festivos son horas valle). Otros proveedores siguen sus propias reglas. Se incluyen las sesiones de subagentes.',
+      'dialog.note2': 'El contexto largo se tarifa por tramos según los tokens de entrada de cada solicitud; los precios en USD se convierten a CNY a un tipo de cambio fijo. No incluye almacenamiento de caché, descuentos Batch o por tiempo limitado ni cargos por uso como búsqueda web o análisis de archivos. Precios y tipo de cambio ajustables en la configuración del plugin.',
     }
 
     const ru = {
@@ -204,8 +204,8 @@ window.__ModuleLoader__.load({
       'dialog.unpricedTokens': 'Токены без цены',
       'dialog.unpricedModels': 'Модели без цены',
       'dialog.unknownModel': 'Неизвестная модель',
-      'dialog.note1': 'Пиковые часы: будни 9:00–12:00 и 14:00–18:00 по пекинскому времени (кроме китайских праздников); остальное время, выходные и праздники — по непиковому тарифу. Сеансы субагентов включены.',
-      'dialog.note2': 'Не включает оплату за веб-поиск, разбор файлов и т. п.; запись в кэш считается по цене некэшированного ввода. Тарифы можно изменить в настройках плагина.',
+      'dialog.note1': 'Оценка по опубликованным тарифам провайдеров: DeepSeek использует пиковые часы по пекинскому времени (по будням 9:00–12:00 и 14:00–18:00; остальное время, выходные и праздники — непиковые). Остальные провайдеры считаются по их тарифам. Сеансы субагентов включены.',
+      'dialog.note2': 'Длинный контекст тарифицируется по ступеням в зависимости от входных токенов запроса; цены в USD переводятся в CNY по фиксированному курсу. Не включает хранение кэша, Batch/временные скидки и разовые расходы вроде веб-поиска или разбора файлов. Тарифы и курс можно изменить в настройках плагина.',
     }
 
     const pt = {
@@ -232,8 +232,8 @@ window.__ModuleLoader__.load({
       'dialog.unpricedTokens': 'Tokens sem preço',
       'dialog.unpricedModels': 'Modelos sem preço',
       'dialog.unknownModel': 'Modelo desconhecido',
-      'dialog.note1': 'Horário de pico: dias úteis, 9:00–12:00 e 14:00–18:00 (horário de Pequim, exceto feriados chineses); demais horários, fins de semana e feriados usam preço fora de pico. Sessões de subagentes incluídas.',
-      'dialog.note2': 'Não inclui cobranças por uso, como busca na web e análise de arquivos; gravações em cache são cobradas pelo preço de entrada sem cache. Os preços podem ser ajustados na configuração do plugin.',
+      'dialog.note1': 'Estimativa pelas tabelas públicas de cada provedor: a DeepSeek usa horário de pico de Pequim (dias úteis 9:00–12:00 e 14:00–18:00; demais horários, fins de semana e feriados são fora de pico). Outros provedores seguem suas próprias regras. Sessões de subagentes incluídas.',
+      'dialog.note2': 'Contextos longos são cobrados por faixas conforme os tokens de entrada de cada solicitação; preços em USD são convertidos para CNY a uma taxa fixa. Não inclui armazenamento de cache, descontos Batch/temporários nem cobranças por uso como busca na web ou análise de arquivos. Preços e câmbio ajustáveis na configuração do plugin.',
     }
 
     const STYLE = `
@@ -827,7 +827,7 @@ window.__ModuleLoader__.load({
         rows.push(row('output', t('dialog.output'), t('dialog.tokenAmount', {
           tokens: formatTokens(merged.tokens.output), cost: formatAmount(merged.cost.output),
         })))
-        if (merged.cost.total > 0) {
+        if (merged.peakCost + merged.offPeakCost > 0) {
           rows.push(row('peak', t('dialog.peak'), formatAmount(merged.peakCost)))
           rows.push(row('offPeak', t('dialog.offPeak'), formatAmount(merged.offPeakCost)))
         }
