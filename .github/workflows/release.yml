@@ -24,6 +24,13 @@ jobs:
           node-version: '24'
           package-manager-cache: false # never use caching in release builds
 
+      - name: Use latest npm CLI
+        run: |
+          node --version
+          npm --version
+          npm install -g npm@latest
+          npm --version
+
       - name: Syntax check
         run: npm run check
 
