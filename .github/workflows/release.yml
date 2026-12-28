@@ -31,6 +31,11 @@ jobs:
           npm install -g npm@latest
           npm --version
 
+      - name: Check GitHub OIDC environment
+        run: |
+          if [ -n "$ACTIONS_ID_TOKEN_REQUEST_URL" ]; then echo "OIDC request URL available"; else echo "OIDC request URL missing"; fi
+          if [ -n "$ACTIONS_ID_TOKEN_REQUEST_TOKEN" ]; then echo "OIDC request token available"; else echo "OIDC request token missing"; fi
+
       - name: Syntax check
         run: npm run check
 
@@ -51,4 +56,4 @@ jobs:
       # Do not set registry-url on setup-node: it writes an .npmrc with
       # _authToken=${NODE_AUTH_TOKEN}, which makes npm skip the OIDC exchange.
       - name: Publish to npm
-        run: npm publish --registry https://registry.npmjs.org
+        run: npm publish --registry https://registry.npmjs.org --loglevel verbose
