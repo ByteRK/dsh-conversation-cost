@@ -286,6 +286,7 @@ GitHub 仓库 `ByteRK/dsh-conversation-cost`，npm 包 `dsh-conversation-cost`�
 
 - **校验工作流** `.github/workflows/checks.yml`：push 到 `main` 或 PR 时在 Node 24 上跑 `npm run check`、`npm test`、`npm pack --dry-run`；同 ref 并发会取消旧运行。
 - **发布工作流** `.github/workflows/release.yml`：推 `v*` 标签触发；Node 24 上跑检查与测试，然后校验 `v${package.json.version}` 与标签名完全一致，再 `npm publish`。使用 npm Trusted Publishing（OIDC，`permissions.id-token: write`），不依赖长期 token；npm 包必须已经存在，且包设置里的 Trusted Publisher 必须指向本仓库的 `release.yml`。
+- 发布工作流的 `actions/setup-node` **不要设置 `registry-url`**：它会生成带 `_authToken=${NODE_AUTH_TOKEN}` 的 `.npmrc`，让 npm 走 token 认证而跳过 OIDC 交换，表现为 `npm publish` 返回 `404 Not Found - PUT`。当前用 `npm publish --registry https://registry.npmjs.org` 直接走 OIDC。
 - 首次发布（包尚不存在时，OIDC 还不能用；当前包已存在，仅作记录）：
   1. `npm login`；`npm test`；`npm publish --access public`
   2. 在 npmjs.com 的 `dsh-conversation-cost` → **Settings → Trusted publishing** 添加 GitHub Actions：Organization or user `ByteRK`、Repository `dsh-conversation-cost`、Workflow filename `release.yml`、Environment 留空。
